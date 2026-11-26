@@ -41,6 +41,8 @@ The launchers do every step. Without one, a game takes three steps (#1327):
    This prints the four values: `python3 -c "import json,sys; m=json.load(open(sys.argv[1])); print(m['lib_path'], m['gfx_api'], m.get('chain', ''), m.get('multi_program', False))" <work>/fw/.msl-cache/<title ID>.json`. When the image already has a shader trailer, use `--replace-msl` instead of `--append-msl`.
 3. `DM_SHELL_FRAMEWORKS=<work>/fw/DmGame<title ID>.framework frontend-ios/Shell/build_shell.sh` builds the shell. Then copy the image to `Documents/games/<title ID>/romfs.img`.
 
+`tools/build-ios-shell GAMES_DIR -k prod.keys` runs all three steps (and, with `--team` and `--device`, signs, installs and copies the image). `--help` lists its options.
+
 ## Integrate
 
 All boundary types are in `Sources/ShellUI/ShellInputs.swift` and `ShellArtwork.swift`:

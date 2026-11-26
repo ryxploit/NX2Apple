@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# One command from a game dump to the shared iPhone/iPad shell app, the by-hand route of frontend-ios/README.md ("A shell built from
+# the scripts alone") in one script:
+#
+#   tools/build-ios-shell GAMES_DIR -k prod.keys [options]
+#
+#   1. builds the game's framework (engine/scripts/build_ipa_from_nsp.py --shell-framework)
+#   2. puts the shaders on the game image (romfs_image.py --append-msl, or --replace-msl on a second run)
+#   3. builds the shell app with frontend-ios/Shell/build_shell.sh
+#   4. without --team: packs an unsigned IPA (OUT/<name>-unsigned.ipa). With --team: signs it with that Apple developer team
+#      (xcodebuild -allowProvisioningUpdates, so Xcode needs an account for the team and the device registered there)
+#   5. with --team and --device: installs the app and copies the game image to Documents/games/<title ID>/ (devicectl)
+#
+# Options:
+#   -k, --keys FILE      prod.keys (required). The keys are read, never copied, printed or stored.
+#   --work DIR           work folder, kept between runs (default: ./nx2apple-shell-work). Holds the extracted game, the shaders, the venv.
+#   --out DIR            where the unsigned IPA goes (default: ./)
+#   --name NAME          the name under the app icon (default: the game's name)
+#   --team ID            Apple developer team ID: sign the app. The Xcode account of the team must be added in Xcode > Settings > Accounts.
+#   --bundle-id ID       bundle ID of the app (default org.nxnative.shell, or com.<user>.nx2apple with --team, as the default one is
+#                        usually taken by another team). Keep it for the life of the install: the same ID keeps Documents (game data, saves).
+#   --device ID          UDID or name of a connected iPhone or iPad (xcrun devicectl list devices): install and copy the game image
+#   --no-data            with --device, install the app only and do not copy the game image
+#   --skip-build         reuse the framework in WORK/framework, do not run build_ipa_from_nsp.py again
+#
+# Needs an Apple silicon Mac with Xcode (xcodebuild, metal, devicectl), xcodegen, glslang and python3. The engine is synced when
+# engine/ is missing. Nothing is signed or installed unless you pass --team (and --device). Never commit the IPA, the work folder or keys.
+set -euo pipefail
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+t() { echo "[$(date +%T)] $*"; }
+die() { t "FAIL: $*" >&2; exit 1; }
+usage() { sed -n '2,/^set -euo/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+
+GAMES=""; KEYS=""; WORK="./nx2apple-shell-work"; OUT="."; NAME=""; TEAM=""; BUNDLE=""; DEVICE=""; COPY_DATA=1; SKIP_BUILD=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -h|--help) usage 0 ;;
+    -k|--keys) KEYS=${2:?--keys needs a file}; shift 2 ;;
+    --work) WORK=${2:?--work needs a folder}; shift 2 ;;
+    --out) OUT=${2:?--out needs a folder}; shift 2 ;;
+    --name) NAME=${2:?--name needs a name}; shift 2 ;;
+    --team) TEAM=${2:?--team needs a team ID}; shift 2 ;;
+    --bundle-id) BUNDLE=${2:?--bundle-id needs an ID}; shift 2 ;;
+    --device) DEVICE=${2:?--device needs a UDID or name}; shift 2 ;;
+    --no-data) COPY_DATA=0; shift ;;
+    --skip-build) SKIP_BUILD=1; shift ;;
+    -*) die "unknown option $1 (--help lists them)" ;;
+    *) [ -z "$GAMES" ] || die "one games folder only, got a second: $1"; GAMES=$1; shift ;;
+  esac
+done
+[ -n "$GAMES" ] && [ -d "$GAMES" ] || die "the games folder is missing or not a folder (first argument)"
+[ -n "$KEYS" ] && [ -f "$KEYS" ] || die "prod.keys is missing: -k FILE"
+[ -z "$DEVICE" ] || [ -n "$TEAM" ] || die "--device installs a signed app: pass --team too"
+[ "$(uname -s)" = Darwin ] || die "this needs a Mac with Xcode"
+for c in xcodebuild xcrun python3 zip; do command -v "$c" >/dev/null || die "$c is not installed"; done
+xcrun metal -v >/dev/null 2>&1 || die "the Metal toolchain does not work (xcrun metal -v). Install it in Xcode > Settings > Components"
+
+mkdir -p "$WORK" "$OUT"
+WORK=$(cd "$WORK" && pwd); OUT=$(cd "$OUT" && pwd); GAMES=$(cd "$GAMES" && pwd); KEYS=$(cd "$(dirname "$KEYS")" && pwd)/$(basename "$KEYS")
+case "$WORK" in "$ROOT"|"$ROOT"/*) die "keep the work folder outside the repository ($ROOT): it holds the game and keys-derived files" ;; esac
+case "$OUT" in "$ROOT"/*) t "note: $OUT is inside the repository, do not commit the IPA" ;; esac
+
+# The engine
+[ -d "$ROOT/engine/dm" ] || { t "engine/ is missing: python3 tools/engine.py sync"; python3 "$ROOT/tools/engine.py" sync; }
+ENGINE=$ROOT/engine
+
+# A venv with the packages of the build scripts
+VENV=$WORK/venv
+if [ ! -x "$VENV/bin/python" ]; then
+  t "creating a venv with lz4, capstone, fonttools, zbic"
+  python3 -m venv "$VENV"
+  "$VENV/bin/python" -m pip install --quiet lz4 capstone fonttools zbic
+fi
+PY=$VENV/bin/python
+FW=$WORK/framework
+
+# 1. The game's framework
+if [ "$SKIP_BUILD" = 1 ] && [ -d "$FW" ]; then
+  t "[1/5] framework: reusing $FW"
+else
+  t "[1/5] game framework (extract, rewrite, shaders: the slow step, cached in $WORK)"
+  "$PY" "$ENGINE/scripts/build_ipa_from_nsp.py" "$GAMES" -k "$KEYS" --shell-framework "$FW" --work-dir "$WORK/work" --progress lines
+fi
+FWK=$(ls -d "$FW"/DmGame*.framework 2>/dev/null | head -1) || true
+[ -n "$FWK" ] || die "no DmGame*.framework in $FW"
+[ "$(ls -d "$FW"/DmGame*.framework | wc -l | tr -d ' ')" = 1 ] || die "more than one game in $FW: this script builds one game at a time"
+TID=$("$PY" -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["title_id"])' "$FWK/game.manifest.json")
+GAME_NAME=$("$PY" -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("name",""))' "$FWK/game.manifest.json")
+[ -n "$NAME" ] || NAME=${GAME_NAME:-NX2Apple}
+t "game: $GAME_NAME ($TID)"
+
+# 2. The shaders on the game image (without them the shell says "Update game data")
+REC=$FW/.msl-cache/$TID.json
+[ -f "$REC" ] || die "no shader record $REC"
+IMG=$(ls -t "$WORK"/work/extract/*/RomFS.img 2>/dev/null | head -1) || true
+[ -n "$IMG" ] && [ -f "$IMG" ] || die "no RomFS.img under $WORK/work/extract"
+mapfile_vals=$("$PY" -I -c 'import json,sys; m=json.load(open(sys.argv[1])); print(m["lib_path"]); print(m["gfx_api"]); print(m.get("chain","")); print(m.get("multi_program",False))' "$REC")
+LIB=$(sed -n 1p <<<"$mapfile_vals"); GFX=$(sed -n 2p <<<"$mapfile_vals"); CHAIN=$(sed -n 3p <<<"$mapfile_vals"); MULTI=$(sed -n 4p <<<"$mapfile_vals")
+MSL_ARGS=(--gfx-api "$GFX")
+[ -z "$CHAIN" ] || MSL_ARGS+=(--chain "$CHAIN")
+[ "$MULTI" != True ] || MSL_ARGS+=(--multi-program)
+if "$PY" -I "$ENGINE/dm/tools/romfs_image.py" --inspect-msl "$IMG" >/dev/null 2>&1; then MODE=--replace-msl; else MODE=--append-msl; fi
+t "[2/5] shaders on the game image ($MODE)"
+"$PY" -I "$ENGINE/dm/tools/romfs_image.py" "$MODE" "$IMG" "$LIB" "${MSL_ARGS[@]}"
+
+# 3. The shell app
+[ -z "$BUNDLE" ] && { [ -n "$TEAM" ] && BUNDLE=com.$(id -un | tr -cd 'a-z0-9').nx2apple || BUNDLE=org.nxnative.shell; }
+SHELL_DIR=$WORK/shell-${TEAM:-unsigned}
+export SHELL_DIR FONT_PY=$PY DM_BUNDLE_ID=$BUNDLE DM_SHELL_NAME=$NAME DM_SHELL_FRAMEWORKS=$FWK
+if [ -n "$TEAM" ]; then
+  t "[3/5] shell app, project for team $TEAM ($BUNDLE)"
+  DM_TEAM_ID=$TEAM "$ROOT/frontend-ios/Shell/build_shell.sh" --prepare-xcode
+else
+  t "[3/5] shell app, unsigned ($BUNDLE)"
+  "$ROOT/frontend-ios/Shell/build_shell.sh" --build
+fi
+
+# 4. Unsigned IPA, or the signed build
+if [ -z "$TEAM" ]; then
+  APP=$SHELL_DIR/dd/Build/Products/Release-iphoneos/DmShell.app
+  [ -d "$APP" ] || die "no $APP"
+  PKG=$(mktemp -d "$WORK/pkg.XXXXXX"); mkdir "$PKG/Payload"; cp -R "$APP" "$PKG/Payload/"
+  IPA=$OUT/$(tr -cd 'A-Za-z0-9._-' <<<"${NAME// /}")-unsigned.ipa
+  rm -f "$IPA"; (cd "$PKG" && zip -qry "$IPA" Payload); rm -rf "$PKG"
+  t "[4/5] unsigned IPA: $IPA ($(du -h "$IPA" | cut -f1)). Sign it before it goes on a device."
+  t "[5/5] nothing signed or installed (no --team)"
+  exit 0
+fi
+DEST=generic/platform=iOS; [ -z "$DEVICE" ] || DEST=id=$(xcrun devicectl list devices 2>/dev/null | awk -v d="$DEVICE" '$0 ~ d {for(i=1;i<=NF;i++) if($i ~ /^[0-9A-F]{8}-[0-9A-F]{16}$/) {print $i; exit}}')
+[ "$DEST" != "id=" ] || die "device $DEVICE not found (xcrun devicectl list devices)"
+t "[4/5] signing with team $TEAM"
+( cd "$SHELL_DIR" && xcodebuild -project DmShell.xcodeproj -scheme DmShell -configuration Release -destination "$DEST" \
+    -derivedDataPath dd DEVELOPMENT_TEAM="$TEAM" -allowProvisioningUpdates -allowProvisioningDeviceRegistration build ) \
+  > "$WORK/sign.log" 2>&1 || { grep -E 'error:' "$WORK/sign.log" | sort -u | head -8; die "signing failed, log: $WORK/sign.log (common: no Xcode account for the team, device not registered there, bundle ID taken: --bundle-id)"; }
+APP=$SHELL_DIR/dd/Build/Products/Release-iphoneos/DmShell.app
+t "signed: $APP"
+
+# 5. Install and copy the game image
+if [ -z "$DEVICE" ]; then t "[5/5] no --device: not installed"; exit 0; fi
+UDID=${DEST#id=}
+t "[5/5] installing on $DEVICE"
+xcrun devicectl device install app --device "$UDID" "$APP"
+if [ "$COPY_DATA" = 1 ]; then
+  t "copying the game image to Documents/games/$TID/ (several GB over USB, takes minutes)"
+  G=Documents/games/$TID
+  CP=(xcrun devicectl device copy to --device "$UDID" --domain-type appDataContainer --domain-identifier "$BUNDLE")
+  "${CP[@]}" --source "$IMG" --destination "$G/romfs.img" >/dev/null
+  "${CP[@]}" --source "$IMG.id" --destination "$G/romfs.img.id" >/dev/null
+fi
+t "done. Open the app on the device (trust the developer profile in Settings > General > VPN & Device Management if asked)."
