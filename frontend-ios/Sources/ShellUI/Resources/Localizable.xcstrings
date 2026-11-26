@@ -1810,7 +1810,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una pulsación corta del botón Inicio del mando abre el menú Inicio."
+            "value": "Una presión corta del botón Inicio del mando abre el menú Inicio."
           }
         },
         "fr": {
@@ -1938,7 +1938,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añade NX2Apple en Anulación del botón de inicio."
+            "value": "Agrega NX2Apple en Anulación del botón de inicio."
           }
         },
         "fr": {
@@ -2002,7 +2002,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadir a pantalla de inicio"
+            "value": "Agregar a pantalla de inicio"
           }
         },
         "fr": {
@@ -2066,7 +2066,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadir a pantalla de inicio…"
+            "value": "Agregar a pantalla de inicio…"
           }
         },
         "fr": {
@@ -3346,7 +3346,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Media %@"
+            "value": "Promedio %@"
           }
         },
         "fr": {
@@ -4306,7 +4306,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "De forma predeterminada en iOS, mantener pulsado el botón de inicio del mando abre la app Juegos de Apple. Para usarlo en NX2Apple, ve a Ajustes > General > Mando de videojuegos > Anulación del botón de inicio y añade NX2Apple."
+            "value": "De forma predeterminada en iOS, mantener presionado el botón de inicio del mando abre la app Juegos de Apple. Para usarlo en NX2Apple, ve a Ajustes > General > Mando de videojuegos > Anulación del botón de inicio y agrega NX2Apple."
           }
         },
         "fr": {
@@ -7890,7 +7890,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sobremesa"
+            "value": "TV"
           }
         },
         "fr": {
@@ -11922,7 +11922,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mantén pulsados - y + (View + Menu) a la vez durante 2 segundos para volver al lanzador"
+            "value": "Mantén presionados - y + (View + Menu) a la vez durante 2 segundos para volver al lanzador"
           }
         },
         "fr": {
@@ -12050,7 +12050,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mantén pulsado el botón de inicio 2 segundos para salir (requiere anulación del botón de inicio)"
+            "value": "Mantén presionado el botón de inicio 2 segundos para salir (requiere anulación del botón de inicio)"
           }
         },
         "fr": {
@@ -12242,7 +12242,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si mantienes pulsado el botón Inicio del mando 2 segundos, el juego pregunta si quieres salir."
+            "value": "Si mantienes presionado el botón Inicio del mando 2 segundos, el juego pregunta si quieres salir."
           }
         },
         "fr": {
@@ -14866,7 +14866,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulsar palanca izquierda"
+            "value": "Presionar palanca izquierda"
           }
         },
         "fr": {
@@ -17362,7 +17362,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ningún botón pulsado"
+            "value": "Ningún botón presionado"
           }
         },
         "fr": {
@@ -19858,7 +19858,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usa Joy-Con 2 y Pro Controller 2 por Bluetooth: mantén pulsado Sync en uno durante el juego para emparejarlo. macOS pide una vez el acceso a Bluetooth."
+            "value": "Usa Joy-Con 2 y Pro Controller 2 por Bluetooth: mantén presionado Sync en uno durante el juego para emparejarlo. macOS pide una vez el acceso a Bluetooth."
           }
         },
         "fr": {
@@ -20242,7 +20242,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las posiciones se guardan para los controles verticales y de sobremesa."
+            "value": "Las posiciones se guardan para los controles verticales y del modo TV."
           }
         },
         "fr": {
@@ -20370,7 +20370,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulsa un botón para unirte"
+            "value": "Presiona un botón para unirte"
           }
         },
         "fr": {
@@ -20434,7 +20434,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulsa cualquier botón de un mando"
+            "value": "Presiona cualquier botón de un mando"
           }
         },
         "fr": {
@@ -21010,7 +21010,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Renueva pronto esta app en tu ordenador o herramienta de firma. Tus partidas guardadas y datos del juego se conservarán."
+            "value": "Renueva pronto esta app en tu computadora o herramienta de firma. Tus partidas guardadas y datos del juego se conservarán."
           }
         },
         "fr": {
@@ -22290,7 +22290,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulsar palanca derecha"
+            "value": "Presionar palanca derecha"
           }
         },
         "fr": {
@@ -23314,7 +23314,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mira cómo se enciende cada botón al pulsarlo."
+            "value": "Mira cómo se enciende cada botón al presionarlo."
           }
         },
         "fr": {
@@ -25362,7 +25362,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cambia dentro del juego con el botón de arriba en el centro. 3D añade la cruceta, L3 y R3."
+            "value": "Cambia dentro del juego con el botón de arriba en el centro. 3D agrega la cruceta, L3 y R3."
           }
         },
         "fr": {
@@ -25490,7 +25490,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "TV (sobremesa)"
+            "value": "TV (con base)"
           }
         },
         "fr": {
@@ -26066,7 +26066,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toca el botón Compartir abajo y selecciona Añadir a pantalla de inicio."
+            "value": "Toca el botón Compartir abajo y selecciona Agregar a pantalla de inicio."
           }
         },
         "fr": {
@@ -26130,7 +26130,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toca el icono, elige Seleccionar foto, escoge la carátula guardada y pulsa Añadir."
+            "value": "Toca el icono, elige Seleccionar foto, escoge la carátula guardada y presiona Agregar."
           }
         },
         "fr": {
@@ -26770,7 +26770,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El modo que ve el juego: la imagen de TV de la consola en sobremesa o la pantalla en modo portátil. Los juegos hechos para la pantalla táctil funcionan mejor en modo portátil."
+            "value": "El modo que ve el juego: la imagen de TV de la consola con base o la pantalla en modo portátil. Los juegos hechos para la pantalla táctil funcionan mejor en modo portátil."
           }
         },
         "fr": {
@@ -29394,7 +29394,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si instalaste NX2Apple con SideStore, AltStore u otra herramienta de sideload usando un perfil de desarrollo, importa aquí el mismo certificado .p12 con el que se firmó la app para que los frameworks en Frameworks coincidan al iniciar. Los certificados de distribución o distintos no pueden cargar desde Frameworks y requieren reinstalar desde el ordenador. Las instalaciones directas desde Xcode en un Mac no lo necesitan."
+            "value": "Si instalaste NX2Apple con SideStore, AltStore u otra herramienta de sideload usando un perfil de desarrollo, importa aquí el mismo certificado .p12 con el que se firmó la app para que los frameworks en Frameworks coincidan al iniciar. Los certificados de distribución o distintos no pueden cargar desde Frameworks y requieren reinstalar desde la computadora. Las instalaciones directas desde Xcode en un Mac no lo necesitan."
           }
         },
         "fr": {

@@ -1682,7 +1682,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo cargar el framework del juego porque el certificado de firma no coincide con esta app. Vuelve a instalar la app desde tu ordenador."
+            "value": "No se pudo cargar el framework del juego porque el certificado de firma no coincide con esta app. Vuelve a instalar la app desde tu computadora."
           }
         },
         "fr": {
@@ -2386,7 +2386,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Juego en pausa. Vuelve a conectar el mando o pulsa Reanudar para seguir con controles táctiles."
+            "value": "Juego en pausa. Vuelve a conectar el mando o presiona Reanudar para seguir con controles táctiles."
           }
         },
         "fr": {
@@ -7506,7 +7506,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La firma de esta app no admite la carga en caliente desde Documents/Frameworks. Vuelve a instalar la app desde NX2Apple en tu ordenador."
+            "value": "La firma de esta app no admite la carga en caliente desde Documents/Frameworks. Vuelve a instalar la app desde NX2Apple en tu computadora."
           }
         },
         "fr": {
