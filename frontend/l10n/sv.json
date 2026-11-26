@@ -1235,6 +1235,7 @@
   "ios.host.cloudBackupFailed": "Säkerhetskopian kunde inte återställas.",
   "ios.host.cloudBackupLatest": "Senaste lokala säkerhetskopia: %@",
   "ios.host.cloudBackupRestored": "Återställde säkerhetskopian från %@. Din tidigare sparfil säkerhetskopierades först.",
+  "ios.host.cloudDataDownloading": "Spelets data finns i iCloud Drive och laddas ned till den här enheten. Du kan spela när det är klart.",
   "ios.host.cloudFolderUnreachable": "Mappen för molnsparfiler kunde inte nås på den här enheten.",
   "ios.host.cloudUnreadableFile": "Sparfilen på iCloud Drive är skadad eller ofullständig.",
   "ios.host.cloudWrongTitle": "Sparfilen på iCloud Drive tillhör ett annat spel.",

@@ -1235,6 +1235,7 @@
   "ios.host.cloudBackupFailed": "No se pudo restaurar la copia de seguridad de guardado.",
   "ios.host.cloudBackupLatest": "Última copia de seguridad local: %@",
   "ios.host.cloudBackupRestored": "Se restauró la copia de seguridad de guardado de %@. Tu partida anterior se respaldó primero.",
+  "ios.host.cloudDataDownloading": "Los datos de este juego están en iCloud Drive y se están descargando en este dispositivo. Podrás jugar cuando termine.",
   "ios.host.cloudFolderUnreachable": "No se pudo acceder a la carpeta de guardados en la nube en este dispositivo.",
   "ios.host.cloudUnreadableFile": "El archivo de guardado en iCloud Drive está dañado o incompleto.",
   "ios.host.cloudWrongTitle": "El archivo de guardado en iCloud Drive pertenece a otro juego.",

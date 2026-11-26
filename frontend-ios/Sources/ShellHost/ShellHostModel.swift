@@ -226,6 +226,8 @@ public struct ShellHostConfig: Sendable {
     @ObservationIgnored private var pendingExcludedPartPaths: Set<String> = []
     @ObservationIgnored private var joinGeneration: UInt64 = 0
     @ObservationIgnored private var joiningProgress: [String: DataParts.Progress] = [:]
+    /// Games whose image waits in iCloud Drive, and the task that checks them until it is on this device.
+    @ObservationIgnored private var cloudWatches: [String: Task<Void, Never>] = [:]
     @ObservationIgnored nonisolated(unsafe) private var directoryWatcher: GameDirectoryWatcher?
     @ObservationIgnored private var pickGeneration: [String: UInt64] = [:]
     @ObservationIgnored private var shellDataPickGeneration: UInt64 = 0
@@ -848,8 +850,15 @@ public struct ShellHostConfig: Sendable {
             pickedDataNotes.removeValue(forKey: entry.id)
         }
         var state = GameStateResolver.state(for: entry, data: data, environment: config.environment)
+        let cloudImage = cloudPendingImage(for: entry, data: data)
+        if let cloudImage {
+            watchCloudDownload(of: cloudImage, id: entry.id)
+            state = .needsGameData
+        } else {
+            cloudWatches.removeValue(forKey: entry.id)?.cancel()
+        }
         let readiness = ShaderResources.readiness(entry: entry, appFolder: appFolder(for: entry.id), dataURL: data.url, romfsURL: data.romfsURL)
-        if data.found && state == .playable {
+        if data.found && state == .playable && cloudImage == nil {
             switch readiness {
             case .ready:
                 break
@@ -922,6 +931,38 @@ public struct ShellHostConfig: Sendable {
             latestSaveBackup: latestBackup, playSummary: playSummary, cheatsSummary: cheatsSummary)
     }
 
+    /// The image of this game when iCloud Drive holds it online only: the located file, or a picked or shell folder whose
+    /// `romfs.img` is still a placeholder (the locator does not see those).
+    private func cloudPendingImage(for entry: CatalogueEntry, data: DataResolution) -> URL? {
+        if let romfs = data.romfsURL, !romfs.hasDirectoryPath, CloudFiles.status(of: romfs) != .local { return romfs }
+        guard !data.found, let titleID = entry.manifest?.titleID else { return nil }
+        var folders: [URL] = []
+        for resolution in [dataStore(entry.id).resolve(), shellData.resolve()] {
+            guard case .url(let url) = resolution else { continue }
+            folders.append(url)
+            folders += DataLocator.titleFolders(in: url, titleID: titleID, .default)
+        }
+        return folders.lazy.compactMap { CloudFiles.pendingImage(in: $0) }.first
+    }
+
+    /// Starts the download and re-checks the card every few seconds until the image is on the device.
+    private func watchCloudDownload(of image: URL, id: String) {
+        guard cloudWatches[id] == nil else { return }
+        CloudFiles.startDownload(of: image)
+        cloudWatches[id] = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(3))
+                guard let self, !Task.isCancelled else { return }
+                if CloudFiles.status(of: image) == .local {
+                    self.cloudWatches.removeValue(forKey: id)
+                    self.refresh(id)
+                    return
+                }
+                CloudFiles.startDownload(of: image)
+            }
+        }
+    }
+
     private func dataSource(_ data: DataResolution) -> String {
         switch data.source {
         case .app: hostText("This app's folder")
@@ -932,6 +973,9 @@ public struct ShellHostConfig: Sendable {
     }
 
     private func dataNote(for id: String, data: DataResolution, found: Bool, readiness: ShaderReadiness) -> String {
+        if cloudWatches[id] != nil {
+            return hostText("This game's data is in iCloud Drive and is being downloaded to this device. Play unlocks when it is done.")
+        }
         if found {
             switch readiness {
             case .ready:

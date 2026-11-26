@@ -1235,6 +1235,7 @@
   "ios.host.cloudBackupFailed": "セーブデータのバックアップを復元できませんでした。",
   "ios.host.cloudBackupLatest": "最新のローカルバックアップ: %@",
   "ios.host.cloudBackupRestored": "%@ のセーブバックアップを復元しました。直前のセーブデータも先にバックアップされました。",
+  "ios.host.cloudDataDownloading": "このゲームのデータは iCloud Drive にあり、このデバイスにダウンロード中です。完了すると遊べます。",
   "ios.host.cloudFolderUnreachable": "このデバイスでクラウドセーブ用フォルダにアクセスできませんでした。",
   "ios.host.cloudUnreadableFile": "iCloud Drive 内のセーブファイルが破損しているか不完全です。",
   "ios.host.cloudWrongTitle": "iCloud Drive 内のセーブファイルは別のゲームのものです。",

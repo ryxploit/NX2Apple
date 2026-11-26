@@ -1235,6 +1235,7 @@
   "ios.host.cloudBackupFailed": "无法恢复该存档备份。",
   "ios.host.cloudBackupLatest": "最近本地备份：%@",
   "ios.host.cloudBackupRestored": "已恢复 %@ 的存档备份，恢复前的存档也已先行备份。",
+  "ios.host.cloudDataDownloading": "此游戏的数据在 iCloud 云盘中，正在下载到此设备。完成后即可游玩。",
   "ios.host.cloudFolderUnreachable": "在此设备上无法访问云存档文件夹。",
   "ios.host.cloudUnreadableFile": "iCloud Drive 中的存档文件已损坏或不完整。",
   "ios.host.cloudWrongTitle": "iCloud Drive 中的存档文件属于另一款游戏。",

@@ -8001,6 +8001,70 @@
         }
       }
     },
+    "This game's data is in iCloud Drive and is being downloaded to this device. Play unlocks when it is done.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Daten dieses Spiels liegen in iCloud Drive und werden auf dieses Gerät geladen. Spielen ist danach möglich."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game's data is in iCloud Drive and is being downloaded to this device. Play unlocks when it is done."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los datos de este juego están en iCloud Drive y se están descargando en este dispositivo. Podrás jugar cuando termine."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les données de ce jeu sont dans iCloud Drive et se téléchargent sur cet appareil. Jouer sera possible à la fin."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I dati di questo gioco sono in iCloud Drive e si stanno scaricando su questo dispositivo. Potrai giocare al termine."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このゲームのデータは iCloud Drive にあり、このデバイスにダウンロード中です。完了すると遊べます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 게임의 데이터는 iCloud Drive에 있으며 이 기기로 다운로드 중입니다. 완료되면 플레이할 수 있습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os dados deste jogo estão no iCloud Drive e estão sendo baixados para este dispositivo. Você poderá jogar quando terminar."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spelets data finns i iCloud Drive och laddas ned till den här enheten. Du kan spela när det är klart."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此游戏的数据在 iCloud 云盘中，正在下载到此设备。完成后即可游玩。"
+          }
+        }
+      }
+    },
     "This game's files are damaged. Rebuild the game in the launcher on your Mac.": {
       "localizations": {
         "de": {

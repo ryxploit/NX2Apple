@@ -1235,6 +1235,7 @@
   "ios.host.cloudBackupFailed": "The save backup could not be restored.",
   "ios.host.cloudBackupLatest": "Latest local backup: %@",
   "ios.host.cloudBackupRestored": "Restored the save backup from %@. Your previous save was backed up first.",
+  "ios.host.cloudDataDownloading": "This game's data is in iCloud Drive and is being downloaded to this device. Play unlocks when it is done.",
   "ios.host.cloudFolderUnreachable": "The cloud saves folder could not be reached on this device.",
   "ios.host.cloudUnreadableFile": "The save file in iCloud Drive is damaged or incomplete.",
   "ios.host.cloudWrongTitle": "The save file in iCloud Drive belongs to another game.",
